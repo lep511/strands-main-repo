@@ -1,0 +1,11 @@
+[package]
+name = "rust-strands-sdk"
+version = "0.1.0"
+edition = "2024"
+default-run = "rust-strands-sdk"
+
+[dependencies]
+strands = "0.1.0"
+strands-harness = "0.1.0"
+chrono = "0.4"
+tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }
