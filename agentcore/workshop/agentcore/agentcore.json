@@ -1,0 +1,24 @@
+{
+  "name": "workshop",
+  "version": 2,
+  "managedBy": "CDK",
+  "runtimes": [],
+  "memories": [],
+  "knowledgeBases": [],
+  "credentials": [],
+  "evaluators": [],
+  "onlineEvalConfigs": [],
+  "agentCoreGateways": [],
+  "policyEngines": [],
+  "configBundles": [],
+  "harnesses": [
+    {
+      "name": "assistant",
+      "path": "app/assistant"
+    },
+    {
+      "name": "CustomerSupport",
+      "path": "app/CustomerSupport"
+    }
+  ]
+}
