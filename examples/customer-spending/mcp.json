@@ -1,0 +1,5 @@
+{
+    "analyze": {
+        "command": "./target/release/analyze"
+    }
+}

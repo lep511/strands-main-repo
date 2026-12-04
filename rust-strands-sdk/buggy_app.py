@@ -1,18 +1,27 @@
 """Simple inventory management system."""
 
+
 def load_inventory(filepath):
     inventory = {}
     with open(filepath) as f:
         for line in f:
-            name, quantity, price, category = line.strip().split(",")
-            inventory[name] = {"quantity": int(quantity), "price": float(price), "category": category}
+            if not line.strip():
+                continue
+            parts = [part.strip() for part in line.strip().split(",")]
+            name, quantity, price = parts[:3]
+            category = parts[3] if len(parts) > 3 else None
+            inventory[name] = {
+                "quantity": int(quantity),
+                "price": float(price),
+                "category": category,
+            }
     return inventory
 
 
 def apply_discount(inventory, category, percent):
-    for item in inventory:
-        if inventory[item]["category"] == category:
-            inventory[item]["price"] *= (1 - percent / 100)
+    for info in inventory.values():
+        if info.get("category") == category:
+            info["price"] *= 1 - percent / 100
     return inventory
 
 
@@ -38,7 +47,7 @@ def remove_items(inventory, to_remove):
 
 
 def merge_inventories(inv_a, inv_b):
-    merged = {k: dict(v) for k, v in inv_a.items()}
+    merged = {name: dict(info) for name, info in inv_a.items()}
     for name, info in inv_b.items():
         if name in merged:
             merged[name]["quantity"] += info["quantity"]

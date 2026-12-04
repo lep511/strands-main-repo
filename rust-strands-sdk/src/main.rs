@@ -22,11 +22,22 @@ async fn main() -> strands::Result<()> {
 
     let mut agent = create_harness(
         HarnessAgentOptions::builder()
-            .model("bedrock/us.anthropic.claude-opus-4-6-v1")
+            .model("bedrock/us.amazon.ergo-1.0")
             .instructions(&instructions)
             .build(),
     )
     .await?;
-    agent.invoke("Read the file buggy_app.py, find all the bugs, and fix them.").await?;
+    let result = agent.invoke("Read the file buggy_app.py, find all the bugs, and fix them.").await?;
+
+    if let Some(metrics) = result.metrics() {
+        let usage = &metrics.accumulated_usage;
+        println!("\n--- Cache Metrics ---");
+        println!("Input tokens:       {}", usage.input_tokens);
+        println!("Output tokens:      {}", usage.output_tokens);
+        println!("Cache write tokens: {}", usage.cache_write_input_tokens.unwrap_or(0));
+        println!("Cache read tokens:  {}", usage.cache_read_input_tokens.unwrap_or(0));
+        println!("Cycles:             {}", metrics.cycle_count);
+    }
+
     agent.shutdown().await
 }
